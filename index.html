@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo"><i class="fa-solid fa-graduation-cap"></i> StudyPro</h2>
+
+        <p class="menu-title">MENU</p>
+        <a href="#" class="active"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="#tasks"><i class="fa-solid fa-list-check"></i> My Tasks</a>
+        <a href="#analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+        <a href="#activity"><i class="fa-solid fa-calendar"></i> Activity</a>
+
+        <p class="menu-title">PREFERENCES</p>
+        <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="#"><i class="fa-solid fa-circle-question"></i> Help Center</a>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">K</div>
+            <div>
+                <h4>Student</h4>
+                <p>Free Account</p>
+            </div>
+            <i class="fa-solid fa-ellipsis"></i>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your study overview.</p>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                <div class="top-avatar">K</div>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fa-solid fa-book-open"></i></div>
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">0</h2>
+                <small>All study tasks</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+                <small>Successfully finished</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                <p>Pending</p>
+                <h2 id="pendingTasks">0</h2>
+                <small>Tasks remaining</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fa-solid fa-chart-pie"></i></div>
+                <p>Progress</p>
+                <h2 id="progressValue">0%</h2>
+                <small>Overall completion</small>
+            </div>
+
+        </section>
+
+        <!-- Chart and Progress -->
+        <section class="middle-section" id="analytics">
+
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Weekly Overview</h3>
+                        <p>Your study activity</p>
+                    </div>
+                    <span class="tag">This Week</span>
+                </div>
+                <canvas id="studyChart"></canvas>
+            </div>
+
+            <div class="panel progress-panel">
+                <h3>Study Progress</h3>
+                <p>Your overall performance</p>
+                <div class="progress-circle" id="progressCircle">
+                    <div>
+                        <h2 id="circleValue">0%</h2>
+                        <span>Completed</span>
+                    </div>
+                </div>
+                <div class="progress-info">
+                    <span><i class="dot green-dot"></i> Completed</span>
+                    <span id="progressCompleted">0</span>
+                </div>
+                <div class="progress-info">
+                    <span><i class="dot orange-dot"></i> Remaining</span>
+                    <span id="progressPending">0</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Tasks -->
+        <section class="panel task-panel" id="tasks">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>My Study Tasks</h3>
+                    <p>Manage your daily learning activities</p>
+                </div>
+                <button class="add-btn" onclick="addTask()">
+                    <i class="fa-solid fa-plus"></i> Add Task
+                </button>
+            </div>
+
+            <div class="task-inputs">
+                <input type="text" id="taskInput" placeholder="Enter a study task...">
+                <input type="date" id="taskDate">
+                <button onclick="addTask()">Add</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task Name</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taskList"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer id="activity">
+            © 2026 StudyPro. Stay focused, keep learning.
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
